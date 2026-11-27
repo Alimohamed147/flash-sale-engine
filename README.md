@@ -378,9 +378,3 @@ If 500 concurrent threads execute this simultaneously, PostgreSQL's row-level MV
 - [ ] Add Prometheus + Grafana dashboard for live KPI monitoring
 - [ ] Kafka event streaming for order events (payment, fulfilment)
 - [ ] Rate limiting per customer (Bucket4j / Redis)
-
----
-
-## 📄 License
-
-MIT — built as a demonstration project for the MLH Fellowship application.
