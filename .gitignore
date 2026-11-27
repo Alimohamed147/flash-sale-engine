@@ -1,0 +1,47 @@
+# ═══════════════════════════════════════════════════════
+# Flash Sale Engine — .gitignore
+# ═══════════════════════════════════════════════════════
+
+# ── Build output ─────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# ── Maven wrapper (commit the scripts, not the jar) ──
+.mvn/wrapper/maven-wrapper.jar
+
+# ── IDE files ─────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+*.eclipse
+.vscode/
+*.code-workspace
+
+# ── OS / system files ────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ─────────────────────────────────────────────
+*.log
+logs/
+
+# ── Environment & secrets ────────────────────────────
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-secret.yml
+
+# ── Test output ───────────────────────────────────────
+surefire-reports/
+
+# ── Spring Boot DevTools ──────────────────────────────
+spring-devtools.properties
