@@ -1,5 +1,6 @@
 package com.flashsale.engine.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.flashsale.engine.domain.enums.OrderStatus;
 import lombok.Builder;
 import lombok.Data;
@@ -28,5 +29,6 @@ public class PurchaseResponse {
     private Instant reservedAt;
 
     /** {@code true} when this response was replayed from an idempotency cache. */
+    @JsonProperty("isDuplicate")
     private boolean isDuplicate;
 }

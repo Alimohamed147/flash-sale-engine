@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -29,6 +30,6 @@ public interface OrderRepository extends JpaRepository<Order, UUID> {
 
     /** Bulk-cancel all PENDING orders for a sale (invoked when a sale expires). */
     @Modifying
-    @Query("UPDATE Order o SET o.status = 'CANCELLED', o.updatedAt = CURRENT_TIMESTAMP WHERE o.flashSale.id = :saleId AND o.status = 'PENDING'")
-    int cancelPendingOrdersForSale(@Param("saleId") Long saleId);
+    @Query("UPDATE Order o SET o.status = com.flashsale.engine.domain.enums.OrderStatus.CANCELLED, o.updatedAt = :now WHERE o.flashSale.id = :saleId AND o.status = com.flashsale.engine.domain.enums.OrderStatus.PENDING")
+    int cancelPendingOrdersForSale(@Param("saleId") Long saleId, @Param("now") Instant now);
 }

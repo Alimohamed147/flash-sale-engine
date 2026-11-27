@@ -100,10 +100,10 @@ class InventoryConcurrencyTest {
 
                 } catch (OutOfStockException | SaleNotActiveException e) {
                     failed.incrementAndGet(); // expected rejections
-                } catch (Exception e) {
-                    errors.add("Thread " + threadId + ": " + e.getMessage());
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
+                } catch (Exception e) {
+                    errors.add("Thread " + threadId + ": " + e.getMessage());
                 }
             });
         }
@@ -165,10 +165,10 @@ class InventoryConcurrencyTest {
                     request.setQuantity(1);
                     reservationService.reserve(saleId, request);
                     success.incrementAndGet();
-                } catch (Exception ignored) {
-                    // Conflicts and duplicates are acceptable
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
+                } catch (Exception ignored) {
+                    // Conflicts and duplicates are acceptable
                 }
             });
         }

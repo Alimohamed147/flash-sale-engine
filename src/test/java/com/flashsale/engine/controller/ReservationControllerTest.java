@@ -1,9 +1,11 @@
 package com.flashsale.engine.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.flashsale.engine.config.SecurityConfig;
 import com.flashsale.engine.domain.enums.OrderStatus;
 import com.flashsale.engine.dto.request.PurchaseRequest;
 import com.flashsale.engine.dto.response.PurchaseResponse;
+import com.flashsale.engine.exception.GlobalExceptionHandler;
 import com.flashsale.engine.exception.OutOfStockException;
 import com.flashsale.engine.service.ReservationService;
 import org.junit.jupiter.api.DisplayName;
@@ -11,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
@@ -31,6 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * Uses {@code @WebMvcTest} to load only the web layer (no full Spring context).
  */
 @WebMvcTest(ReservationController.class)
+@Import({SecurityConfig.class, GlobalExceptionHandler.class})
 @DisplayName("ReservationController — Web Layer Tests")
 class ReservationControllerTest {
 
